@@ -7,7 +7,10 @@ for (let i = 0; i < 16; i++)
     {
         let div = document.createElement("div");
         div.classList.toggle("grid-cell");
+        div.id = `grid-cell-${i}-${j}`;
 
         container.appendChild(div);
+
+        div.addEventListener("mouseenter",()=> div.classList.add("colored"));
     }
 }

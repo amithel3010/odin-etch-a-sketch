@@ -23,3 +23,7 @@ body{
     width: 30px;
     aspect-ratio: 1;
 }
+
+.colored{
+    background-color: black;
+}
