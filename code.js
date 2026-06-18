@@ -1,21 +1,66 @@
 const container = document.querySelector("#container");
+const settingsBtn = document.querySelector("#settings-btn");
+const resetBtn = document.querySelector("#reset-btn");
+
+resetBtn.addEventListener("click", resetGrid);
+settingsBtn.addEventListener("click", HandleSettingsClick);
+
+let grid = [];
 
 let gridSizeInPixels = 480;
-let gridCellsNumber = 16;
+let gridCellsCount = 16;
 
-//create 16 divs and append them to container
-for (let i = 0; i < gridCellsNumber; i++)
+container.style.width = `${gridSizeInPixels}px`;
+
+generateGrid(gridCellsCount);
+
+function generateGrid(desiredGridCellsCount)
 {
-    for (let j = 0; j < gridCellsNumber; j++)
+    for (let i = 0; i < desiredGridCellsCount; i++)
     {
-        let div = document.createElement("div");
-        div.classList.toggle("grid-cell");
-        div.id = `grid-cell-${i}-${j}`;
+        for (let j = 0; j < desiredGridCellsCount; j++)
+        {
+            let gridCell = document.createElement("div");
 
-        div.style.width = `${gridSizeInPixels/gridCellsNumber}px`;
+            gridCell.classList.toggle("grid-cell");
+            gridCell.id = `grid-cell-${i}-${j}`;
+            gridCell.style.width = `${gridSizeInPixels / desiredGridCellsCount}px`;
+            grid.push(gridCell);
 
-        container.appendChild(div);
+            grid.forEach(gridCell => gridCell.addEventListener("mouseenter", () => gridCell.classList.add("colored")))
 
-        div.addEventListener("mouseenter",()=> div.classList.add("colored"));
+            container.appendChild(gridCell);
+        }
     }
+}
+
+function HandleSettingsClick()
+{
+    let input = +prompt("How many cells should the grid have on each column and row?")
+    console.log(`${input} is the input and it is of type: ` + typeof input);
+    console.log(Number.isInteger(input));
+    while (isNaN(input) || !Number.isInteger(input))
+    {
+        input = +prompt("please input a valid number!")
+    }
+
+    if (input > 100)
+    {
+        input = 100
+    }
+    if (input < 1)
+    {
+        input = 1;
+    }
+
+    gridCellsCount = input;
+
+    resetGrid();
+}
+
+function resetGrid()
+{
+    grid.forEach(gridCell => gridCell.remove())
+    grid.length = 0;
+    generateGrid(gridCellsCount);
 }
