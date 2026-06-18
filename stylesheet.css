@@ -13,13 +13,13 @@ body{
     display: flex;
     flex-wrap: wrap;
 
-    width: 240px; /* how can i do this without hard setting this?*/
+    width: 480px; /* how can i do this without hard setting this?*/
 }
 
 .grid-cell{    
     box-sizing: border-box;
 
     border: 1px solid black;
-    width: 60px;
-    height: 60px;
+    width: 30px;
+    aspect-ratio: 1;
 }
