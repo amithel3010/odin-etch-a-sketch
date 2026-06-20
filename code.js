@@ -29,11 +29,23 @@ function generateGrid(desiredGridCellsCount)
             //gridCell.id = `grid-cell-${i}-${j}`; //for debugging
             gridCell.style.width = gridCellDesiredWidth;
             grid.push(gridCell);
-    
+
             container.appendChild(gridCell);
         }
     }
-    grid.forEach(gridCell => gridCell.addEventListener("mouseenter", () => gridCell.classList.add("colored")))
+
+    //this is what colores the grid:
+    //black:
+    //grid.forEach(gridCell => gridCell.addEventListener("mouseenter", () => gridCell.classList.add("colored")))
+    //random rgb
+    grid.forEach(gridCell =>
+    {
+        gridCell.addEventListener("mouseenter", () =>
+        {
+            gridCell.style.backgroundColor = generateRandomColorInRGB();
+        })
+    }
+    )
 }
 
 function HandleSettingsClick()
@@ -67,4 +79,18 @@ function resetGrid()
     grid.forEach(gridCell => gridCell.remove())
     grid.length = 0;
     generateGrid(gridCellsCount);
+}
+
+function generateRandomInt(max)
+{
+    return Math.floor(Math.random() * max);
+}
+
+function generateRandomColorInRGB()
+{
+    let r = generateRandomInt(256);
+    let g = generateRandomInt(256);
+    let b = generateRandomInt(256);
+
+    return `rgb(${r},${g},${b})`;
 }
