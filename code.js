@@ -39,7 +39,7 @@ function generateGrid(desiredGridCellsCount)
             gridCell.classList.toggle("grid-cell");
             gridCell.id = `grid-cell-${i}-${j}`; //for debugging
             gridCell.style.width = gridCellDesiredWidth;
-            //gridCell.style.opacity = "0";
+            gridCell.style.opacity = "0";
             grid.push(gridCell);
 
             container.appendChild(gridCell);
@@ -48,24 +48,33 @@ function generateGrid(desiredGridCellsCount)
 
     //this is what colores the grid:
     //color in black:
-    if (defaultBehavior)
+    grid.forEach(gridCell =>
     {
-        grid.forEach(gridCell => gridCell.addEventListener("mouseenter", () =>
+        if (defaultBehavior)
         {
-            gridCell.classList.add("colored");
-            console.log(`{opacity: ${gridCell.style.opacity} type: ${typeof gridCell.style.opacity}`);
-            gridCell.style.opacity = toString(+gridCell.style.opacity + 0.1);
-            console.log("opacity is now:" + gridCell.style.opacity);
-        }))
-    }
-    else
-    {
-        //color in random rgb
-        grid.forEach(gridCell =>
+            //color in black:
+            gridCell.addEventListener("mouseenter", () =>
+            {
+                gridCell.classList.add("colored");
+                console.log(`opacity: ${gridCell.style.opacity} type: ${typeof gridCell.style.opacity}`);
+                console.log(`+opacity + 0.1: ${+gridCell.style.opacity + 0.1} type: ${typeof toString(+gridCell.style.opacity + 0.1)}`);
+                let gridcellOpacityAsNumber = +gridCell.style.opacity;
+                gridCell.style.opacity = `${gridcellOpacityAsNumber + 0.1}`; 
+
+            })
+
+        }
+        else
         {
-            gridCell.addEventListener("mouseenter", () => gridCell.style.backgroundColor = generateRandomColorInRGB())
-        });
+            //random rgb:
+            gridCell.addEventListener("mouseenter", () =>
+            {
+                gridCell.style.backgroundColor = generateRandomColorInRGB();
+            })
+
+        }
     }
+    )
 }
 
 
