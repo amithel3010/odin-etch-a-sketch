@@ -37,8 +37,9 @@ function generateGrid(desiredGridCellsCount)
             let gridCell = document.createElement("div");
 
             gridCell.classList.toggle("grid-cell");
-            //gridCell.id = `grid-cell-${i}-${j}`; //for debugging
+            gridCell.id = `grid-cell-${i}-${j}`; //for debugging
             gridCell.style.width = gridCellDesiredWidth;
+            //gridCell.style.opacity = "0";
             grid.push(gridCell);
 
             container.appendChild(gridCell);
@@ -46,26 +47,27 @@ function generateGrid(desiredGridCellsCount)
     }
 
     //this is what colores the grid:
-    //random rgb
-    grid.forEach(gridCell =>
+    //color in black:
+    if (defaultBehavior)
     {
-        if (defaultBehavior)
+        grid.forEach(gridCell => gridCell.addEventListener("mouseenter", () =>
         {
-            //color in black:
-            grid.forEach(gridCell => gridCell.addEventListener("mouseenter", () => gridCell.classList.add("colored")))
-        }
-        else
-        {
-            //random rgb:
-            gridCell.addEventListener("mouseenter", () =>
-            {
-                gridCell.style.backgroundColor = generateRandomColorInRGB();
-            })
-
-        }
+            gridCell.classList.add("colored");
+            console.log(`{opacity: ${gridCell.style.opacity} type: ${typeof gridCell.style.opacity}`);
+            gridCell.style.opacity = toString(+gridCell.style.opacity + 0.1);
+            console.log("opacity is now:" + gridCell.style.opacity);
+        }))
     }
-    )
+    else
+    {
+        //color in random rgb
+        grid.forEach(gridCell =>
+        {
+            gridCell.addEventListener("mouseenter", () => gridCell.style.backgroundColor = generateRandomColorInRGB())
+        });
+    }
 }
+
 
 function handleSettingsClick()
 {
