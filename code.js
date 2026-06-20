@@ -56,8 +56,6 @@ function generateGrid(desiredGridCellsCount)
             gridCell.addEventListener("mouseenter", () =>
             {
                 gridCell.classList.add("colored");
-                console.log(`opacity: ${gridCell.style.opacity} type: ${typeof gridCell.style.opacity}`);
-                console.log(`+opacity + 0.1: ${+gridCell.style.opacity + 0.1} type: ${typeof toString(+gridCell.style.opacity + 0.1)}`);
                 let gridcellOpacityAsNumber = +gridCell.style.opacity;
                 gridCell.style.opacity = `${gridcellOpacityAsNumber + 0.1}`; 
 
