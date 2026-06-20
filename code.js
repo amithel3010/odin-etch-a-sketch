@@ -56,18 +56,27 @@ function generateGrid(desiredGridCellsCount)
             gridCell.addEventListener("mouseenter", () =>
             {
                 gridCell.classList.add("colored");
+                gridCell.style.backgroundColor = "black";
+
                 let gridcellOpacityAsNumber = +gridCell.style.opacity;
-                gridCell.style.opacity = `${gridcellOpacityAsNumber + 0.1}`; 
+                gridCell.style.opacity = `${gridcellOpacityAsNumber + 0.1}`;
 
             })
-
         }
         else
         {
             //random rgb:
             gridCell.addEventListener("mouseenter", () =>
             {
-                gridCell.style.backgroundColor = generateRandomColorInRGB();
+                if (!gridCell.classList.contains("colored"))
+                {
+                    gridCell.classList.add("colored");
+                    gridCell.style.backgroundColor = generateRandomColorInRGB();
+                }
+
+                let gridcellOpacityAsNumber = +gridCell.style.opacity;
+                gridCell.style.opacity = `${gridcellOpacityAsNumber + 0.1}`;
+
             })
 
         }
