@@ -58,8 +58,7 @@ function generateGrid(desiredGridCellsCount)
                 gridCell.classList.add("colored");
                 gridCell.style.backgroundColor = "black";
 
-                let gridcellOpacityAsNumber = +gridCell.style.opacity;
-                gridCell.style.opacity = `${gridcellOpacityAsNumber + 0.1}`;
+                gridCell.style.opacity = `${+gridCell.style.opacity + 0.1}`;
 
             })
         }
@@ -74,8 +73,7 @@ function generateGrid(desiredGridCellsCount)
                     gridCell.style.backgroundColor = generateRandomColorInRGB();
                 }
 
-                let gridcellOpacityAsNumber = +gridCell.style.opacity;
-                gridCell.style.opacity = `${gridcellOpacityAsNumber + 0.1}`;
+                gridCell.style.opacity = `${+gridCell.style.opacity + 0.1}`;
 
             })
 
