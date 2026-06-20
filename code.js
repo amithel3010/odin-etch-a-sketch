@@ -52,7 +52,7 @@ function generateGrid(desiredGridCellsCount)
         if (defaultBehavior)
         {
             //color in black:
-            grid.forEach(gridCell => gridCell.addEventListener("mouseenter", () => gridCell.classList.add("colored")))
+            gridCell.addEventListener("mouseenter", () => gridCell.classList.add("colored"))
         }
         else
         {
