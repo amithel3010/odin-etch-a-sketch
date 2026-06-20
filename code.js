@@ -74,9 +74,7 @@ function generateGrid(desiredGridCellsCount)
                 }
 
                 gridCell.style.opacity = `${+gridCell.style.opacity + 0.1}`;
-
             })
-
         }
     }
     )
