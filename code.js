@@ -1,9 +1,20 @@
 const container = document.querySelector("#container");
 const settingsBtn = document.querySelector("#settings-btn");
 const resetBtn = document.querySelector("#reset-btn");
+const behaviorBtn = document.querySelector("#behavior-btn")
 
 resetBtn.addEventListener("click", resetGrid);
-settingsBtn.addEventListener("click", HandleSettingsClick);
+settingsBtn.addEventListener("click", handleSettingsClick);
+behaviorBtn.addEventListener("click", () =>
+{
+    defaultBehavior = !defaultBehavior
+    resetGrid();
+})
+
+//probably a bad name for the variable.
+//toggeling between black and white, and rgb randomization.
+//once im more comfortable with javascript i hope to change this to a settings screen
+let defaultBehavior = true;
 
 //an array to hold all grid cells
 let grid = [];
@@ -35,20 +46,28 @@ function generateGrid(desiredGridCellsCount)
     }
 
     //this is what colores the grid:
-    //black:
-    //grid.forEach(gridCell => gridCell.addEventListener("mouseenter", () => gridCell.classList.add("colored")))
     //random rgb
     grid.forEach(gridCell =>
     {
-        gridCell.addEventListener("mouseenter", () =>
+        if (defaultBehavior)
         {
-            gridCell.style.backgroundColor = generateRandomColorInRGB();
-        })
+            //color in black:
+            grid.forEach(gridCell => gridCell.addEventListener("mouseenter", () => gridCell.classList.add("colored")))
+        }
+        else
+        {
+            //random rgb:
+            gridCell.addEventListener("mouseenter", () =>
+            {
+                gridCell.style.backgroundColor = generateRandomColorInRGB();
+            })
+
+        }
     }
     )
 }
 
-function HandleSettingsClick()
+function handleSettingsClick()
 {
     let input = +prompt("How many cells should the grid have on each column and row?")
 
